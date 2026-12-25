@@ -1,14 +1,16 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8">
+        <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+        <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link href="resources/ol-geocoder.min.css" rel="stylesheet">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
         <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <style>
@@ -16,7 +18,7 @@
             background-color: #ffffff;
         }
         .ol-control > * {
-            background-color: #ffead1!important;
+            background-color: #ffffd4!important;
             color: #000000!important;
             border-radius: 0px;
         }
@@ -24,10 +26,10 @@
             color: #000000!important;
         }
         .search-layer-input-search {
-            background-color: #ffead1!important;
+            background-color: #ffffd4!important;
         }
         .ol-control > *:focus, .ol-control >*:hover {
-            background-color: rgba(255, 234, 209, 0.7)!important;
+            background-color: rgba(255, 255, 212, 0.7)!important;
         } 
         .ol-control {
             background-color: rgba(255,255,255,.4) !important;
@@ -43,7 +45,7 @@
             margin: 0;
         }
         </style>
-        <title>Cadastro de Áreas SEDUR-PMC (informações sensíveis e não compartilháveis)</title>
+        <title>Cadastro de Áreas (SEDUR) - informações sensíveis e não compartilháveis</title>
     </head>
     <body>
         <div id="map">
@@ -53,15 +55,16 @@
             </div>
         </div>
         <script src="resources/qgis2web_expressions.js"></script>
-        <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
         <script src="./resources/ol.js"></script>
         <script src="./resources/ol-layerswitcher.js"></script>
-        <script src="resources/ol-geocoder.js"></script>
-        <script src="layers/RiosPerenesSEIBa25k_9.js"></script><script src="layers/reasmidasVeredasConder2010_10.js"></script><script src="layers/Trecho_Massa_DaguaConder2010_11.js"></script><script src="layers/Massa_DaguaConder2010_12.js"></script><script src="layers/LoteamentoseCondominiosdEZ2025_13.js"></script><script src="layers/rea_ImovelSICARSet2025_14.js"></script><script src="layers/ImovelRural_CEFIRINEMASet2025_15.js"></script><script src="layers/SIGEFPrivado_INCRAMar2025_16.js"></script><script src="layers/APP_Parcelamentosv10_17.js"></script><script src="layers/reasInstitucionais_Parcelamentosv10_18.js"></script><script src="layers/reasVerdes_Parcelamentosv10_19.js"></script><script src="layers/Geomais_120925_indicativopropriedade_20.js"></script><script src="layers/GeomaisSTM_080425_propriedade_21.js"></script><script src="layers/PraasdePedgiorodestaduais_22.js"></script><script src="layers/LogradourosOficializadoseouCepeados_23.js"></script><script src="layers/LinhaFrreaFCA_24.js"></script><script src="layers/EixosRodEstSEINFRABa2021_25.js"></script><script src="layers/PassarelasemRodovias_26.js"></script><script src="layers/Paradasdenibusemrodovias2022_27.js"></script><script src="layers/Pontos_IdentificaodiversosSEIBa_28.js"></script><script src="layers/PontosdeRefernciadiversosCPP2023_29.js"></script><script src="layers/Localidadesdiversas2023_30.js"></script><script src="layers/Bairros_Enderecamento_2022_CNEFE_31.js"></script><script src="layers/DistritosMunicipais2020_32.js"></script><script src="layers/LimitesMunicpiosRMS2020_33.js"></script>
-        <script src="styles/RiosPerenesSEIBa25k_9_style.js"></script><script src="styles/reasmidasVeredasConder2010_10_style.js"></script><script src="styles/Trecho_Massa_DaguaConder2010_11_style.js"></script><script src="styles/Massa_DaguaConder2010_12_style.js"></script><script src="styles/LoteamentoseCondominiosdEZ2025_13_style.js"></script><script src="styles/rea_ImovelSICARSet2025_14_style.js"></script><script src="styles/ImovelRural_CEFIRINEMASet2025_15_style.js"></script><script src="styles/SIGEFPrivado_INCRAMar2025_16_style.js"></script><script src="styles/APP_Parcelamentosv10_17_style.js"></script><script src="styles/reasInstitucionais_Parcelamentosv10_18_style.js"></script><script src="styles/reasVerdes_Parcelamentosv10_19_style.js"></script><script src="styles/Geomais_120925_indicativopropriedade_20_style.js"></script><script src="styles/GeomaisSTM_080425_propriedade_21_style.js"></script><script src="styles/PraasdePedgiorodestaduais_22_style.js"></script><script src="styles/LogradourosOficializadoseouCepeados_23_style.js"></script><script src="styles/LinhaFrreaFCA_24_style.js"></script><script src="styles/EixosRodEstSEINFRABa2021_25_style.js"></script><script src="styles/PassarelasemRodovias_26_style.js"></script><script src="styles/Paradasdenibusemrodovias2022_27_style.js"></script><script src="styles/Pontos_IdentificaodiversosSEIBa_28_style.js"></script><script src="styles/PontosdeRefernciadiversosCPP2023_29_style.js"></script><script src="styles/Localidadesdiversas2023_30_style.js"></script><script src="styles/Bairros_Enderecamento_2022_CNEFE_31_style.js"></script><script src="styles/DistritosMunicipais2020_32_style.js"></script><script src="styles/LimitesMunicpiosRMS2020_33_style.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/RiosPerenesSEIBa25k_10.js"></script><script src="layers/reasmidasVeredasConder2010_11.js"></script><script src="layers/Trecho_Massa_DaguaConder2010_12.js"></script><script src="layers/Massa_DaguaConder2010_13.js"></script><script src="layers/LoteamentoseCondominiosNov2026_14.js"></script><script src="layers/Poligonais_ConsultasPreviasAgo2026_15.js"></script><script src="layers/ImveisCEFIRINEMAAgo2026_16.js"></script><script src="layers/ImveisSICARLimitesAgo2026_17.js"></script><script src="layers/ImveisSigefParticularINCRAAgo2026_18.js"></script><script src="layers/APP_INFERIDA_CLA2009_19.js"></script><script src="layers/APP_Parcelamentosv11_20.js"></script><script src="layers/AI_Parcelamentosv11_21.js"></script><script src="layers/AV_Parcelamentosv11_22.js"></script><script src="layers/GEOMAISLotes_indicativoAreaPublicaAgo2026_23.js"></script><script src="layers/GeomaisSTM_171225_indicativopropriedade_24.js"></script><script src="layers/PraasdePedgiorodestaduais_25.js"></script><script src="layers/LogradourosOficializadoseouCepeados_26.js"></script><script src="layers/LinhaFrreaFCA_27.js"></script><script src="layers/EixosRodEstSEINFRABa2021_28.js"></script><script src="layers/PassarelasemRodovias_29.js"></script><script src="layers/Paradasdenibusemrodovias2022_30.js"></script><script src="layers/Pontos_IdentificaodiversosSEIBa_31.js"></script><script src="layers/PontosdeRefernciadiversosCPP2023_32.js"></script><script src="layers/Localidadesdiversas2023_33.js"></script><script src="layers/Bairros_Enderecamento_2022_CNEFE_34.js"></script><script src="layers/DistritosMunicipais2020_35.js"></script><script src="layers/LimitesMunicipais2020_36.js"></script><script src="layers/LimitesMunicpiosRMS2020_37.js"></script>
+        <script src="styles/RiosPerenesSEIBa25k_10_style.js"></script><script src="styles/reasmidasVeredasConder2010_11_style.js"></script><script src="styles/Trecho_Massa_DaguaConder2010_12_style.js"></script><script src="styles/Massa_DaguaConder2010_13_style.js"></script><script src="styles/LoteamentoseCondominiosNov2026_14_style.js"></script><script src="styles/Poligonais_ConsultasPreviasAgo2026_15_style.js"></script><script src="styles/ImveisCEFIRINEMAAgo2026_16_style.js"></script><script src="styles/ImveisSICARLimitesAgo2026_17_style.js"></script><script src="styles/ImveisSigefParticularINCRAAgo2026_18_style.js"></script><script src="styles/APP_INFERIDA_CLA2009_19_style.js"></script><script src="styles/APP_Parcelamentosv11_20_style.js"></script><script src="styles/AI_Parcelamentosv11_21_style.js"></script><script src="styles/AV_Parcelamentosv11_22_style.js"></script><script src="styles/GEOMAISLotes_indicativoAreaPublicaAgo2026_23_style.js"></script><script src="styles/GeomaisSTM_171225_indicativopropriedade_24_style.js"></script><script src="styles/PraasdePedgiorodestaduais_25_style.js"></script><script src="styles/LogradourosOficializadoseouCepeados_26_style.js"></script><script src="styles/LinhaFrreaFCA_27_style.js"></script><script src="styles/EixosRodEstSEINFRABa2021_28_style.js"></script><script src="styles/PassarelasemRodovias_29_style.js"></script><script src="styles/Paradasdenibusemrodovias2022_30_style.js"></script><script src="styles/Pontos_IdentificaodiversosSEIBa_31_style.js"></script><script src="styles/PontosdeRefernciadiversosCPP2023_32_style.js"></script><script src="styles/Localidadesdiversas2023_33_style.js"></script><script src="styles/Bairros_Enderecamento_2022_CNEFE_34_style.js"></script><script src="styles/DistritosMunicipais2020_35_style.js"></script><script src="styles/LimitesMunicipais2020_36_style.js"></script><script src="styles/LimitesMunicpiosRMS2020_37_style.js"></script>
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
-        <script src="./resources/qgis2web.js"></script>
+        <script src="./resources/qgis2web.js"></script>  
+        <script src="resources/ferramentas_areas_sedur.js"></script>      
     </body>
 </html>
